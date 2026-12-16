@@ -14,7 +14,7 @@ services:
       HOME: /tmp
       NODE_ENV: production
       NEXT_PUBLIC_APP_URL: http://localhost:3000
-      PEGA_HOSTS_PERMITIDOS: localhost,127.0.0.1,enzocapellari.is-a.dev
+      PEGA_HOSTS_PERMITIDOS: localhost,127.0.0.1,enzocapellari.is-a.dev,${PEGA_HOSTS_EXTRAS:-}
       PEGA_FUSO: America/Sao_Paulo
       PEGA_DADOS_DIR: /app/dados
       WHATSAPP_URL: http://pega-oferta-whatsapp:4320
