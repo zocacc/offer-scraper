@@ -1,0 +1,18 @@
+services:
+  mercadolivre:
+    build: ./servicos/mercadolivre
+    user: "${ML_UID:-1000}:${ML_GID:-1000}"
+    init: true
+    restart: unless-stopped
+    shm_size: 1gb
+    ports:
+      - "127.0.0.1:4330:4330"
+      - "${ML_LOGIN_BIND:-127.0.0.1}:6080:6080"
+    volumes:
+      - ${PEGA_DADOS_DIR:-./dados}/mercadolivre:/data
+      - ${PEGA_DADOS_DIR:-./dados}/segredo-interno:/run/pega-segredo:ro
+    environment:
+      ML_SECRET_FILE: /run/pega-segredo
+      HOME: /tmp/ml-home
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

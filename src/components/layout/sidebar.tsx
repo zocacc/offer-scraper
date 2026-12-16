@@ -250,13 +250,12 @@ export function Sidebar({
           corFg: "var(--sec-fontes-fg)",
         },
         {
-          href: "/ofertas",
-          label: "Ofertas",
+          href: "/radar",
+          label: "Radar por nicho",
           icon: Tag,
           corBg: "var(--sec-ofertas-bg)",
           corFg: "var(--sec-ofertas-fg)",
-          conta: ofertasPendentes,
-          pendencia: true,
+
         },
         {
           href: "/fila",
@@ -346,6 +345,9 @@ export function Sidebar({
       ],
     },
   ];
+
+  const permitidos = new Set(["/radar", "/conexoes", "/marcas", "/conta"]);
+  for (const grupo of grupos) grupo.itens = grupo.itens.filter(item => permitidos.has(item.href));
 
   const isAtivo = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);

@@ -75,13 +75,12 @@ export async function POST(req: Request) {
     imagem_url?: string;
   };
   const acao = body.acao || "conectar";
+  if (acao === "enviar" || acao === "espelho") return NextResponse.json({erro:"Use a revisão do Radar; espelhamento desativado."}, {status:409});
   if (!ACOES.has(acao)) {
     return NextResponse.json({ erro: "Acao invalida." }, { status: 400 });
   }
 
-  if (acao === "enviar" && emModoTeste()) {
-    return NextResponse.json({ ok: true, simulado: true, detalhe: MSG_MODO_TESTE });
-  }
+
 
   try {
     const res = await fetch(`${WA_URL}/${acao}`, {

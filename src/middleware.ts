@@ -48,6 +48,12 @@ function erro(status: number, mensagem: string) {
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const metodo = req.method.toUpperCase();
+  // O fork publica exclusivamente após revisão no Radar. Bloqueia também chamadas internas legadas.
+  if (metodo === "POST" && (pathname.includes("disparar") || ["/api/crm/avisar", "/api/crm/auto", "/api/conexoes/testar"].includes(pathname))) {
+    return NextResponse.json({erro:"Publicação disponível somente pela revisão do Radar por nicho."}, {status:409});
+  }
+  if (pathname === "/api/fontes/coletar") return NextResponse.json({erro:"Use as fontes autorizadas do Radar."}, {status:409});
+
   const permitidos = hostsPermitidos();
 
   // 1. Host: barra DNS rebinding (um site que aponta o proprio dominio para 127.0.0.1)

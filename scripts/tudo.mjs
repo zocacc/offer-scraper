@@ -62,7 +62,7 @@ if (producao && !fs.existsSync(path.join(raiz, ".next", "BUILD_ID"))) {
 }
 
 console.log(
-  `[tudo] Subindo pega-oferta ${producao ? "(PRODUCAO)" : "(desenvolvimento)"}: Web + WhatsApp QR + Coletor 20s + Piloto Automatico...`
+  `[tudo] Subindo pega-oferta ${producao ? "(PRODUCAO)" : "(desenvolvimento)"}: Web + WhatsApp QR + Radar por nicho (15 min), revisão humana...`
 );
 subir("web", "npm", ["run", producao ? "start" : "dev"], raiz);
 
@@ -78,10 +78,10 @@ async function rodarColetorContinuo() {
   if (coletandoFontes) return;
   coletandoFontes = true;
   try {
-    const res = await fetch(`${appUrl}/api/fontes/coletar`, {
+    const res = await fetch(`${appUrl}/api/radar`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-pega-segredo": SEGREDO },
-      body: JSON.stringify({ automatico: true }),
+      body: JSON.stringify({ acao: "coletar" }),
     });
     if (!res.ok) return;
     const out = await res.json().catch(() => ({}));
@@ -101,7 +101,7 @@ const inicioColetor = setTimeout(() => {
 
 const timerColetor = setInterval(() => {
   rodarColetorContinuo();
-}, 20_000);
+}, 15 * 60_000);
 
 // O Piloto Automatico agora roda dentro do proprio servidor (src/instrumentation.ts).
 

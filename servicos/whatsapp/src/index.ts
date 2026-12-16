@@ -34,8 +34,10 @@ import QRCode from "qrcode";
 const HOST = process.env.WHATSAPP_HOST || "127.0.0.1";
 const PORT = Number(process.env.WHATSAPP_PORT) || 4320;
 const APP_URL = (process.env.APP_URL || "http://127.0.0.1:3000").replace(/\/+$/, "");
-const ESPELHO_FILE = path.resolve(process.cwd(), ".espelho.json");
-const INSTANCIAS_FILE = path.resolve(process.cwd(), ".instancias.json");
+const DADOS_WA_DIR = (process.env.WHATSAPP_DADOS_DIR || "").trim() || process.cwd();
+fsSync.mkdirSync(DADOS_WA_DIR, { recursive: true });
+const ESPELHO_FILE = path.resolve(DADOS_WA_DIR, ".espelho.json");
+const INSTANCIAS_FILE = path.resolve(DADOS_WA_DIR, ".instancias.json");
 const CACHE_GRUPOS_TTL_MS = 5 * 60_000;
 
 /**
@@ -141,8 +143,8 @@ function lembrarId(conjunto: Set<string>, id: string) {
 
 function dirDaInstancia(id: string): string {
   return id === "principal"
-    ? path.resolve(process.cwd(), ".sessao")
-    : path.resolve(process.cwd(), `.sessao-${id.replace(/[^a-zA-Z0-9_-]/g, "")}`);
+    ? path.resolve(DADOS_WA_DIR, ".sessao")
+    : path.resolve(DADOS_WA_DIR, `.sessao-${id.replace(/[^a-zA-Z0-9_-]/g, "")}`);
 }
 
 function criarRegistroInstancia(id: string, nome?: string): InstanciaWa {
@@ -781,6 +783,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === "POST" && rota === "/enviar") {
+      if (req.headers["x-radar-publicacao"] !== "revisada") return responder(res, 409, { erro: "Publicação exige revisão no Radar." });
       const body = await lerJson(req);
       const instParam = String(body.instancia || "").trim() || undefined;
       const inst = resolverInstanciaParaEnvio(instParam);

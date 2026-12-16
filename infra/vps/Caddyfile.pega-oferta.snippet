@@ -1,0 +1,12 @@
+# Trecho integrado em /opt/capellari-dev/Caddyfile dentro de `enzocapellari.is-a.dev { route { ... } }`
+# Expõe publicamente APENAS o callback OAuth 2.0 + PKCE do Mercado Livre na rede Docker `edge`.
+# O painel continua privado em 127.0.0.1:3000 (acesso via `ssh -N -L 3000:127.0.0.1:3000 <usuario>@enzocapellari.is-a.dev`).
+
+        handle /oauth/mercadolivre/callback* {
+            reverse_proxy pega-oferta:3000 {
+                transport http {
+                    dial_timeout 5s
+                    response_header_timeout 25s
+                }
+            }
+        }

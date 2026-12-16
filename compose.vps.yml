@@ -1,0 +1,52 @@
+services:
+  pega-oferta:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pega-oferta
+    user: "${PEGA_UID:-1000}:${PEGA_GID:-1000}"
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./dados:/app/dados
+    environment:
+      HOME: /tmp
+      NODE_ENV: production
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      PEGA_HOSTS_PERMITIDOS: localhost,127.0.0.1,enzocapellari.is-a.dev
+      PEGA_FUSO: America/Sao_Paulo
+      PEGA_DADOS_DIR: /app/dados
+      WHATSAPP_URL: http://pega-oferta-whatsapp:4320
+      ML_REDIRECT_URI: https://enzocapellari.is-a.dev/oauth/mercadolivre/callback
+    depends_on:
+      - pega-oferta-whatsapp
+    networks:
+      - pega_internal
+      - edge
+
+  pega-oferta-whatsapp:
+    build:
+      context: .
+      dockerfile: Dockerfile.whatsapp
+    container_name: pega-oferta-whatsapp
+    user: "${PEGA_UID:-1000}:${PEGA_GID:-1000}"
+    restart: unless-stopped
+    volumes:
+      - ./dados:/app/dados
+    environment:
+      HOME: /tmp
+      NODE_ENV: production
+      WHATSAPP_HOST: 0.0.0.0
+      WHATSAPP_PORT: "4320"
+      APP_URL: http://pega-oferta:3000
+      PEGA_DADOS_DIR: /app/dados
+      WHATSAPP_DADOS_DIR: /app/dados/whatsapp
+    networks:
+      - pega_internal
+
+networks:
+  pega_internal:
+    driver: bridge
+  edge:
+    external: true

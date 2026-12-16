@@ -235,7 +235,7 @@ async function enviarParaConexao(
   }
 }
 
-export async function dispararOferta(
+async function dispararOfertaLegada(
   ofertaId: string,
   ignorarTravas = false
 ): Promise<ResultadoDisparo> {
@@ -412,7 +412,7 @@ export interface ResultadoDisparoGrupos {
 }
 
 /** Posta a oferta direto nos grupos do WhatsApp (QR/Baileys). Usado pelo botao da Esteira e pelo Piloto. */
-export async function dispararOfertaEmGrupos(
+async function dispararOfertaEmGruposLegado(
   ofertaId: string,
   destinosBrutos: string[],
   opcoes: { instancia?: string; mensagemCustom?: string; ignorarTravas?: boolean } = {}
@@ -533,4 +533,12 @@ export async function dispararOfertaEmGrupos(
     enviados,
     resultados,
   };
+}
+
+// Todas as entradas antigas continuam compatíveis com a interface, sem publicar.
+export async function dispararOferta(_ofertaId: string, _ignorarTravas = false): Promise<ResultadoDisparo> {
+  return {ok:false,status:"bloqueado",detalhe:"Revise e publique pelo Radar por nicho.",mensagem:"",enviosCriados:0};
+}
+export async function dispararOfertaEmGrupos(_ofertaId: string, _destinos: string[], _opcoes: {instancia?: string; mensagemCustom?: string; ignorarTravas?: boolean} = {}): Promise<ResultadoDisparoGrupos> {
+  return {ok:false,status:"bloqueado",detalhe:"Revise e publique pelo Radar por nicho.",enviados:0,total:0,mensagem:"",imagem_url:"",resultados:[]};
 }

@@ -1,3 +1,13 @@
+# Offer Scraper — Radar por nicho
+
+Fork de [Pega Oferta](https://github.com/matheusmongarde/pega-oferta), mantido em [zocacc/offer-scraper](https://github.com/zocacc/offer-scraper).
+
+O fluxo ativo fica em `/radar`: descoberta por nicho, histórico próprio, candidatos com queda de pelo menos 15% e revisão humana antes de publicar em grupos. O Mercado Livre dispõe de um [conector experimental com navegador na VM](docs/mercadolivre.md), que precisa de login assistido. As demais lojas dependem de adaptadores autorizados e começam desativadas. Consulte [instalação, contrato dos adaptadores e operação](docs/radar.md), [glossário](GLOSSARY.md) e [decisões](docs/adr/).
+
+Os recursos automáticos descritos abaixo pertencem ao projeto original e foram desativados neste fork. A documentação original é preservada como referência de instalação e configuração das contas.
+
+---
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/logo-escuro.png">

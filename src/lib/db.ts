@@ -100,8 +100,8 @@ export interface ConfigOperacao {
 }
 
 const DEFAULT_CONFIG: ConfigOperacao = {
-  modo_teste: false,
-  limite_diario: 80,
+  modo_teste: true,
+  limite_diario: 10,
   intervalo_segundos: 45,
   janela_dedup_horas: 24,
   expirar_ofertas_horas: 24,
@@ -119,7 +119,7 @@ let dbInstance: DatabaseSync | null = null;
 export function getDb(): DatabaseSync {
   if (dbInstance) return dbInstance;
 
-  const dadosDir = path.join(process.cwd(), "dados");
+  const dadosDir = process.env.PEGA_DADOS_DIR || path.join(process.cwd(), "dados");
   if (!fs.existsSync(dadosDir)) {
     fs.mkdirSync(dadosDir, { recursive: true });
   }

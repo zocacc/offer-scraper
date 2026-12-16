@@ -1,0 +1,13 @@
+.git
+.gitignore
+node_modules
+servicos/whatsapp/node_modules
+servicos/mercadolivre/node_modules
+.next
+dados
+*.tsbuildinfo
+.env*
+!.env.example
+servicos/whatsapp/.sessao*
+servicos/whatsapp/.espelho.json
+servicos/whatsapp/.instancias.json

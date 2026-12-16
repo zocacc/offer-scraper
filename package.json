@@ -9,13 +9,18 @@
     "node": ">=22.5"
   },
   "scripts": {
-    "dev": "next dev -H 127.0.0.1",
+    "dev": "next dev -H 0.0.0.0",
     "build": "next build",
-    "start": "next start -H 127.0.0.1",
+    "start": "next start -H 0.0.0.0",
     "tudo": "node scripts/tudo.mjs",
     "producao": "next build && node scripts/tudo.mjs --producao",
     "resetar-conta": "node --experimental-sqlite scripts/resetar-conta.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "ml:up": "node scripts/ml-start.mjs",
+    "ml:down": "docker compose -f compose.mercadolivre.yml down",
+    "test:ml": "npm test --prefix servicos/mercadolivre",
+    "test:ml:browser": "docker compose -f compose.mercadolivre.yml run --rm --no-deps --entrypoint node mercadolivre --test test/browser/*.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.2.5",
@@ -33,6 +38,7 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "tailwindcss": "^4.1.8",
+    "tsx": "^4.23.15",
     "typescript": "^5.8.3"
   }
 }
